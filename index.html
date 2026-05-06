@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Praktikum Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --gold: #c9a84c;
+        --gold-light: #f0d080;
+        --dark: #0d0d0d;
+        --dark-2: #161616;
+        --dark-3: #1e1e1e;
+        --light: #f5f0e8;
+        --accent: #e05c3a;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--dark);
+        color: var(--light);
+        overflow-x: hidden;
+      }
+
+      /* ── NAVBAR ── */
+      .navbar {
+        background: rgba(13,13,13,0.92) !important;
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(201,168,76,0.18);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+      .navbar-brand {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--gold) !important;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .navbar-brand span { color: var(--light); }
+      .nav-link {
+        color: rgba(245,240,232,0.75) !important;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 0.4rem 1rem !important;
+        transition: color 0.3s;
+      }
+      .nav-link:hover { color: var(--gold) !important; }
+      .nav-link.active { color: var(--gold) !important; }
+
+      .dropdown-menu {
+        background: var(--dark-3);
+        border: 1px solid rgba(201,168,76,0.2);
+        border-radius: 0;
+      }
+      .dropdown-item {
+        color: var(--light);
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+      .dropdown-item:hover {
+        background: rgba(201,168,76,0.1);
+        color: var(--gold);
+      }
+
+      .btn-search {
+        background: var(--gold);
+        color: var(--dark);
+        border: none;
+        border-radius: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 0.5rem 1.2rem;
+        transition: all 0.3s;
+      }
+      .btn-search:hover {
+        background: var(--gold-light);
+        color: var(--dark);
+      }
+      .form-control-navbar {
+        background: rgba(245,240,232,0.07);
+        border: 1px solid rgba(201,168,76,0.25);
+        border-radius: 0;
+        color: var(--light);
+        font-size: 0.85rem;
+      }
+      .form-control-navbar::placeholder { color: rgba(245,240,232,0.35); }
+      .form-control-navbar:focus {
+        background: rgba(245,240,232,0.1);
+        border-color: var(--gold);
+        color: var(--light);
+        box-shadow: none;
+      }
+
+      /* ── CAROUSEL / HERO ── */
+      #heroCarousel {
+        margin-top: 72px;
+        position: relative;
+      }
+      .carousel-item { height: 88vh; min-height: 500px; }
+      .carousel-slide {
+        height: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .slide-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        transform: scale(1.04);
+        transition: transform 8s ease;
+        filter: brightness(0.38);
+      }
+      .carousel-item.active .slide-bg { transform: scale(1); }
+
+      .slide-bg-1 {
+        background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=1600&q=80');
+      }
+      .slide-bg-2 {
+        background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1600&q=80');
+      }
+      .slide-bg-3 {
+        background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80');
+      }
+
+      .slide-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 2rem;
+        animation: slideUp 1s ease both;
+      }
+      .slide-tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 0.35rem 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .slide-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 7vw, 6rem);
+        font-weight: 900;
+        line-height: 1;
+        color: #fff;
+        margin-bottom: 1.5rem;
+      }
+      .slide-title em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .slide-desc {
+        font-size: 1.05rem;
+        color: rgba(255,255,255,0.7);
+        max-width: 560px;
+        margin: 0 auto 2rem;
+        line-height: 1.7;
+      }
+      .btn-hero-primary {
+        background: var(--gold);
+        color: var(--dark);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 0;
+        padding: 0.9rem 2.2rem;
+        margin-right: 0.75rem;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-hero-primary:hover {
+        background: var(--gold-light);
+        color: var(--dark);
+      }
+      .btn-hero-outline {
+        background: transparent;
+        color: var(--light);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        border: 1px solid rgba(245,240,232,0.5);
+        border-radius: 0;
+        padding: 0.9rem 2.2rem;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-hero-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .carousel-indicators [data-bs-target] {
+        width: 32px;
+        height: 2px;
+        border-radius: 0;
+        background: rgba(245,240,232,0.4);
+        border: none;
+        transition: all 0.4s;
+      }
+      .carousel-indicators .active {
+        background: var(--gold);
+        width: 56px;
+      }
+      .carousel-control-prev, .carousel-control-next {
+        width: 56px;
+        height: 56px;
+        background: rgba(201,168,76,0.15);
+        border: 1px solid rgba(201,168,76,0.3);
+        top: 50%;
+        transform: translateY(-50%);
+        bottom: auto;
+        opacity: 1;
+        transition: all 0.3s;
+      }
+      .carousel-control-prev { left: 2rem; }
+      .carousel-control-next { right: 2rem; }
+      .carousel-control-prev:hover,
+      .carousel-control-next:hover {
+        background: var(--gold);
+      }
+
+      /* ── SECTION TITLE ── */
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .section-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.75rem;
+      }
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        color: var(--light);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .section-divider {
+        width: 48px;
+        height: 2px;
+        background: var(--gold);
+        margin: 1.25rem auto 0;
+      }
+
+      /* ── HEADLINE / JUMBOTRON ── */
+      #welcome {
+        background: var(--dark-2);
+        padding: 7rem 0;
+        position: relative;
+      }
+      #welcome::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      }
+
+      .welcome-card {
+        background: var(--dark-3);
+        border: 1px solid rgba(201,168,76,0.15);
+        padding: 3.5rem 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .welcome-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 4px; height: 100%;
+        background: linear-gradient(180deg, var(--gold), var(--accent));
+      }
+      .welcome-card h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 900;
+        color: var(--light);
+        margin-bottom: 1.25rem;
+      }
+      .welcome-card p {
+        color: rgba(245,240,232,0.65);
+        line-height: 1.85;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+      .btn-main {
+        background: var(--gold);
+        color: var(--dark);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 0;
+        padding: 0.85rem 2rem;
+        margin-right: 0.75rem;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s;
+      }
+      .btn-main:hover {
+        background: var(--gold-light);
+        color: var(--dark);
+      }
+      .btn-main-outline {
+        background: transparent;
+        color: var(--light);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border: 1px solid rgba(245,240,232,0.3);
+        border-radius: 0;
+        padding: 0.85rem 2rem;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s;
+      }
+      .btn-main-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      /* Floating label on welcome card */
+      .floating-label {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        font-family: 'Playfair Display', serif;
+        font-size: 5rem;
+        font-weight: 900;
+        color: rgba(201,168,76,0.06);
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* ── FEATURES ── */
+      #features {
+        padding: 7rem 0;
+        background: var(--dark);
+      }
+      .feature-card {
+        background: var(--dark-3);
+        border: 1px solid rgba(201,168,76,0.08);
+        padding: 2.5rem 2rem;
+        height: 100%;
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold), var(--accent));
+        transform: scaleX(0);
+        transition: transform 0.4s;
+      }
+      .feature-card:hover {
+        border-color: rgba(201,168,76,0.3);
+        transform: translateY(-6px);
+        box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      }
+      .feature-card:hover::after { transform: scaleX(1); }
+      .feature-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(201,168,76,0.1);
+        border: 1px solid rgba(201,168,76,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+      }
+      .feature-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--light);
+        margin-bottom: 0.75rem;
+      }
+      .feature-desc {
+        color: rgba(245,240,232,0.55);
+        font-size: 0.92rem;
+        line-height: 1.75;
+        margin: 0;
+      }
+
+      /* ── STATS STRIP ── */
+      #stats {
+        background: linear-gradient(135deg, #1a1200, #0d0d0d);
+        border-top: 1px solid rgba(201,168,76,0.15);
+        border-bottom: 1px solid rgba(201,168,76,0.15);
+        padding: 4rem 0;
+      }
+      .stat-number {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 900;
+        color: var(--gold);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(245,240,232,0.5);
+      }
+      .stat-divider {
+        width: 1px;
+        background: rgba(201,168,76,0.2);
+        height: 60px;
+        margin: auto;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: #080808;
+        border-top: 1px solid rgba(201,168,76,0.12);
+        padding: 4rem 0 0;
+      }
+      .footer-brand {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--gold);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+      }
+      .footer-tagline {
+        font-size: 0.85rem;
+        color: rgba(245,240,232,0.4);
+        letter-spacing: 1px;
+        margin-bottom: 0;
+      }
+      .footer-heading {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.25rem;
+      }
+      .footer-text {
+        color: rgba(245,240,232,0.55);
+        font-size: 0.9rem;
+        line-height: 1.8;
+        margin-bottom: 0.35rem;
+      }
+      .footer-bottom {
+        margin-top: 3.5rem;
+        border-top: 1px solid rgba(201,168,76,0.08);
+        padding: 1.5rem 0;
+        text-align: center;
+      }
+      .footer-bottom p {
+        color: rgba(245,240,232,0.3);
+        font-size: 0.82rem;
+        letter-spacing: 1px;
+        margin: 0;
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(36px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        .carousel-item { height: 70vh; }
+        .welcome-card { padding: 2.5rem 1.75rem; }
+        .floating-label { font-size: 3.5rem; }
+        .carousel-control-prev { left: 0.75rem; }
+        .carousel-control-next { right: 0.75rem; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a class="navbar-brand" href="#">Nav<span>bar</span></a>
+        <button class="navbar-toggler border-0 navbar-dark" type="button" 
+                data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#welcome">Link</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Dropdown
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDrop">
+                <li><a class="dropdown-item" href="#" onclick="alert('Action selected!')">Action</a></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('Another action selected!')">Another action</a></li>
+                <li><hr class="dropdown-divider" style="border-color:rgba(201,168,76,0.15)"></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('Something else selected!')">Something else</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+            </li>
+          </ul>
+          <form class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Mencari: ' + this.querySelector('input').value)">
+            <input class="form-control form-control-navbar" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-search" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="carousel-slide">
+            <div class="slide-bg slide-bg-1"></div>
+            <div class="slide-content">
+              <div class="slide-tag">Web Design</div>
+              <h1 class="slide-title">Build <em>Fast</em>,<br>Responsive Sites</h1>
+              <p class="slide-desc">Powerful, extensible, dan feature-packed frontend toolkit dengan Bootstrap 5.</p>
+              <a href="#welcome" class="btn-hero-primary">Mulai Sekarang</a>
+              <a href="#features" class="btn-hero-outline">Pelajari Lebih</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="carousel-slide">
+            <div class="slide-bg slide-bg-2"></div>
+            <div class="slide-content">
+              <div class="slide-tag">Development</div>
+              <h1 class="slide-title">Code <em>Smart</em>,<br>Ship Faster</h1>
+              <p class="slide-desc">Gunakan grid system, komponen, dan utilitas Bootstrap untuk mempercepat pengembangan.</p>
+              <a href="#welcome" class="btn-hero-primary">Eksplorasi</a>
+              <a href="#features" class="btn-hero-outline">Fitur Kami</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="carousel-slide">
+            <div class="slide-bg slide-bg-3"></div>
+            <div class="slide-content">
+              <div class="slide-tag">Innovation</div>
+              <h1 class="slide-title">Design <em>Bold</em>,<br>Think Big</h1>
+              <p class="slide-desc">Ciptakan pengalaman web yang memukau dan tak terlupakan bersama tim kami.</p>
+              <a href="#welcome" class="btn-hero-primary">Bergabung</a>
+              <a href="#features" class="btn-hero-outline">Tentang Kami</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <div style="background:var(--dark-3); border-bottom:1px solid rgba(201,168,76,0.12); padding:1.5rem 0; text-align:center;">
+      <h1 style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--light); margin:0;">
+        Praktikum Bootstrap
+      </h1>
+    </div>
+
+    <section id="welcome">
+      <div class="container">
+        <div class="row justify-content-center reveal">
+          <div class="col-lg-9">
+            <div class="welcome-card">
+              <span class="floating-label">W</span>
+              <h1>Selamat Datang di Web Kami!</h1>
+              <p>
+                Perusahaan itu sendiri adalah perusahaan yang sangat sukses. Kadang tidak suka
+                dengan pilihan kekinian? Adalah keinginan kita untuk menolak orang lain, sehingga
+                kita jatuh ke dalam kelemahan kebenaran, dan ke beberapa dari rasa sakit itu,
+                yang kita tuduh lakukan.
+              </p>
+              <div>
+                <button type="button" class="btn btn-main" onclick="alert('Halo! Tombol klik saya berfungsi.')">Klik Saya</button>
+                <button type="button" class="btn btn-main-outline" onclick="window.open('https://getbootstrap.com', '_blank')">Kunjungi Situs</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats">
+      <div class="container">
+        <div class="row text-center g-4">
+          <div class="col-6 col-md-3 reveal">
+            <div class="stat-number">120+</div>
+            <div class="stat-label">Komponen</div>
+          </div>
+          <div class="col-6 col-md-3 reveal" style="transition-delay:0.1s">
+            <div class="stat-number">5★</div>
+            <div class="stat-label">Rating</div>
+          </div>
+          <div class="col-6 col-md-3 reveal" style="transition-delay:0.2s">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Pengguna</div>
+          </div>
+          <div class="col-6 col-md-3 reveal" style="transition-delay:0.3s">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">Kepuasan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">Apa yang Kami Tawarkan</div>
+          <h2 class="section-title">Fitur Unggulan Bootstrap 5</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <div class="feature-title">Grid Responsif</div>
+              <p class="feature-desc">Sistem grid 12 kolom yang fleksibel dan responsif, menyesuaikan tampilan di semua ukuran layar secara otomatis.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal" style="transition-delay:0.15s">
+            <div class="feature-card">
+              <div class="feature-icon">🎨</div>
+              <div class="feature-title">Komponen Siap Pakai</div>
+              <p class="feature-desc">Ratusan komponen UI seperti navbar, carousel, modal, button, form — semuanya siap digunakan tanpa konfigurasi rumit.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal" style="transition-delay:0.3s">
+            <div class="feature-card">
+              <div class="feature-icon">🚀</div>
+              <div class="feature-title">JavaScript Plugin</div>
+              <p class="feature-desc">Plugin JavaScript terintegrasi untuk interaksi dinamis: dropdown, tooltip, carousel, tab, dan lebih banyak lagi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-md-4 reveal">
+            <div class="footer-brand">NavBar</div>
+            <p class="footer-tagline">Dibangun dengan Bootstrap 5.<br>Desain responsif untuk semua perangkat.</p>
+          </div>
+          <div class="col-md-4 reveal" style="transition-delay:0.1s">
+            <div class="footer-heading">Kontak Kami</div>
+            <p class="footer-text">Telepon</p>
+            <p class="footer-text" style="color:var(--gold); font-weight:500;">0821-55048196</p>
+          </div>
+          <div class="col-md-4 reveal" style="transition-delay:0.2s">
+            <div class="footer-heading">Alamat</div>
+            <p class="footer-text">
+              Jl. Anggrek, Geblagan, Tamantirto,<br>
+              Kec. Kasihan, Kabupaten Bantul,<br>
+              Daerah Istimewa Yogyakarta 55183
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2023 &mdash; Praktikum Bootstrap. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 1. Scroll reveal (Elemen muncul saat discroll)
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => observer.observe(el));
+
+      // 2. Navbar scroll effect (Ukuran navbar mengecil saat discroll)
+      window.addEventListener('scroll', () => {
+        const nav = document.querySelector('.navbar');
+        if (window.scrollY > 60) {
+          nav.style.padding = '0.6rem 0';
+          nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.6)';
+        } else {
+          nav.style.padding = '1rem 0';
+          nav.style.boxShadow = 'none';
+        }
+      });
+    </script>
+  </body>
+</html>
